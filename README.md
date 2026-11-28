@@ -20,3 +20,6 @@ Site de Des Maisons, hébergé sur Netlify (mise à jour automatique à chaque p
 
 ## Horaire de la semaine
 Modifier `HORAIRE` à la fin de `data.js` (semaine, et une ligne par événement : jour, heure, type "direct" ou "video", titre, sous-titre, vedette pour la carte rouge). Le site affiche « Prochain », « En direct maintenant » et « Terminé » tout seul selon l'heure. Lien direct : desmaisons.ca/#horaire
+
+## La boutique
+Les produits Fourthwall sont dans `BOUTIQUE` à la fin de data.js (nom, prix, lien, image). `vedette:1,2,3` = les 3 produits montrés sur l'accueil. La page complète est desmaisons.ca/boutique (générée par build.js).

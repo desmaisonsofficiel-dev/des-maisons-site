@@ -90,4 +90,14 @@
     }
     rendreC();
   }
+
+  // LA BOUTIQUE
+  const sb=document.getElementById("merch"),bg=document.getElementById("boutique-grille");
+  if(sb&&bg&&typeof BOUTIQUE!=="undefined"){
+    const lim=+sb.dataset.limite||0;
+    let l=BOUTIQUE.produits.slice();
+    if(lim)l=l.filter(x=>x.vedette).sort((a,b)=>a.vedette-b.vedette).slice(0,lim);
+    bg.innerHTML=l.map(x=>`<a class="m-produit" href="${x.lien}" target="_blank" rel="noopener"><span class="p-img"><img src="${x.img}" alt="${x.nom.replace(/"/g,"&quot;")}" loading="lazy"></span><span class="p-nom">${x.nom}</span><span class="p-prix">${x.prix}</span></a>`).join("");
+    document.querySelectorAll("[data-nb-produits]").forEach(e=>e.textContent=BOUTIQUE.produits.length);
+  }
 })();

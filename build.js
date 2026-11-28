@@ -1,7 +1,7 @@
 // Génère une page par maison (desmaisons.ca/<slug>/) + sitemap.xml
 // Utilisation : node build.js
 const fs=require("fs"),path=require("path");
-const {MAISONS,CARNET}=require("./data.js");
+const {MAISONS,CARNET,BOUTIQUE}=require("./data.js");
 const SITE="https://desmaisons.ca";
 const GOATCOUNTER="desmaisons"; // nom du compte GoatCounter
 
@@ -156,9 +156,35 @@ function listePage(type){
 `;
 }
 for(const t of ["maisons","carnet"]){fs.mkdirSync(path.join(__dirname,t),{recursive:true});fs.writeFileSync(path.join(__dirname,t,"index.html"),listePage(t))}
+function boutiquePage(){
+  return `${tete({titre:"La boutique | Des Maisons.",desc:"Le merch Des Maisons : tasses, tuques, t-shirts, crewnecks et stickers « Je suis Wéreux. ».",image:SITE+"/images/edd9d7ae11.jpg",url:SITE+"/boutique/"})}
+<body>
+<div class="wrap barre"><a href="/"><img src="/images/edd9d7ae11.jpg" alt="">Des Maisons.</a><a class="retour" href="/maisons/">Les maisons →</a></div>
+<main class="wrap">
+  <section id="merch" class="liste-page">
+    <div class="label">Le merch</div>
+    <h1>La boutique.</h1>
+    <p class="intro">Pour les Wéreux qui veulent que ça paraisse. <span data-nb-produits></span> produits. Le paiement et la livraison se font sur Fourthwall, en dollars canadiens.</p>
+    <div class="produits" id="boutique-grille"></div>
+    <a class="voir-tout" href="${BOUTIQUE.url}" target="_blank" rel="noopener">Ouvrir la boutique complète →</a>
+  </section>
+  <section style="padding-block:24px 48px;border-top:0">${infolettre()}</section>
+</main>
+<footer class="wrap">
+  <span>© 2026 Des Maisons. Une production <a href="https://boulayphotographie.ca" target="_blank" rel="noopener">Boulay Photographie</a>.</span>
+  <span><a href="/">desmaisons.ca</a></span>
+</footer>
+<script src="/data.js"></script>
+<script src="/listes.js"></script>
+<script src="/site.js"></script>
+</body>
+</html>
+`;
+}
+fs.mkdirSync(path.join(__dirname,"boutique"),{recursive:true});fs.writeFileSync(path.join(__dirname,"boutique","index.html"),boutiquePage());
 const parMois={};for(const m of tout){const k=m.mois||"2026-10";(parMois[k]=parMois[k]||[]).push(m.slug)}
 fs.writeFileSync(path.join(__dirname,"netlify/functions/slugs.mjs"),"export default "+JSON.stringify(parMois)+";\n");
-const urls=[SITE+"/",SITE+"/maisons/",SITE+"/carnet/",...tout.map(m=>`${SITE}/${m.slug}/`)];
+const urls=[SITE+"/",SITE+"/maisons/",SITE+"/carnet/",SITE+"/boutique/",...tout.map(m=>`${SITE}/${m.slug}/`)];
 fs.writeFileSync(path.join(__dirname,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(__dirname,"robots.txt"),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log("Pages générées :",tout.map(m=>"/"+m.slug).join(" "));

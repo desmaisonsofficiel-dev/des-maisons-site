@@ -323,3 +323,14 @@ footer{border-top:2px solid var(--ligne);padding-block:28px 40px;color:var(--gri
 .liste-page h1{font-size:clamp(56px,12vw,104px);color:var(--jaune)}
 .liste-page .intro{color:var(--gris);max-width:60ch;margin:6px 0 18px}
 .billet.episode:not(.court) .accroche{font-weight:400;font-size:17px;line-height:1.5}
+
+/* BOUTIQUE */
+.produits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:640px){.produits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.m-produit{display:flex;flex-direction:column;background:var(--carton);border:2px solid var(--ligne);text-decoration:none;color:var(--creme);transition:border-color .15s}
+.m-produit:hover{border-color:var(--jaune)}
+.p-img{display:block;aspect-ratio:1;background:#fff;overflow:hidden}
+.p-img img{width:100%;height:100%;object-fit:cover;display:block}
+.p-nom{padding:12px 14px 4px;font-family:var(--display);font-size:clamp(17px,2.4vw,22px);line-height:1.1}
+.p-prix{padding:0 14px 14px;margin-top:auto;font:500 14px var(--mono);color:var(--jaune)}
+@media (max-width:640px){#merch[data-limite] .m-produit:nth-child(3){display:none}}
