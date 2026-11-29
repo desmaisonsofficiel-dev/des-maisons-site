@@ -157,7 +157,7 @@ function listePage(type){
 }
 for(const t of ["maisons","carnet"]){fs.mkdirSync(path.join(__dirname,t),{recursive:true});fs.writeFileSync(path.join(__dirname,t,"index.html"),listePage(t))}
 function boutiquePage(){
-  return `${tete({titre:"La boutique | Des Maisons.",desc:"Le merch Des Maisons : tasses, tuques, t-shirts, crewnecks et stickers « Je suis Wéreux. ».",image:SITE+"/images/edd9d7ae11.jpg",url:SITE+"/boutique/"})}
+  return `${tete({titre:"La boutique | Des Maisons.",desc:"Le merch Des Maisons : tasses, tuques, casquettes, t-shirts, crewnecks, stickers et macarons « Je suis Wéreux. ».",image:SITE+"/images/edd9d7ae11.jpg",url:SITE+"/boutique/"})}
 <body>
 <div class="wrap barre"><a href="/"><img src="/images/edd9d7ae11.jpg" alt="">Des Maisons.</a><a class="retour" href="/maisons/">Les maisons →</a></div>
 <main class="wrap">
