@@ -2,6 +2,9 @@
 // Pour ajouter une maison : copier un bloc, changer les champs, puis lancer « node build.js ».
 // slug = l'adresse de la page (desmaisons.ca/<slug>)
 var MAISONS=[
+  {slug:"piscine-sous-sol",accroche:"Une piscine creusée dans le sous-sol. Vide. Avec un tas de roches dans le coin. Pour 40 000 $.",mois:"2026-12",sortie:"2026-12-01T17:00:00-05:00",nom:"La piscine du sous-sol",photo:"/images/piscine-sous-sol.jpg",credit:"Photo : annonce",theme:"Sous-sol",lieu:"Lieu à confirmer",prix:"40 000 $",annee:"",
+   texte:"Une maison à 40 000 $ avec une surprise en bas des marches : une piscine creusée en plein sous-sol, turquoise, vide, sous les solives à nu, avec un tas de roches dans le coin qui a déjà été une chute, peut-être. Pas d’eau, pas de plafond fini, mais une piscine quand même. Le reste, c’est dans la vidéo.",
+   statut:"En ligne",video:"https://www.youtube.com/watch?v=tJYgpKZA6gk",episode:"1 déc. 2026"},
   {slug:"orkelljunga",accroche:"Une cuisine noire et or avec une enseigne ROLEX au-dessus des armoires. Pour savoir l’heure, j’imagine.",mois:"2026-11",nom:"La cuisine Rolex",photo:"/images/orkelljunga.jpg",credit:"Photo : annonce via Erik Olsson",theme:"Déco",lieu:"Örkelljunga, Suède",prix:"Mise à prix 3 895 000 SEK",annee:"1994",
    texte:"Une villa de 100 mètres carrés en Suède, rénovée de 2022 à 2024. Cuisine noire avec des détails dorés partout, lustres en tubes dorés, lions dorés dans les vitrines, tabourets en velours, deux bouteilles de champagne sur l’îlot, puis le mot ROLEX en lettres dorées au-dessus des armoires. L’annonce parle de « détails dorés ». C’est une façon de le dire.",
    statut:"En ligne",video:"https://www.youtube.com/watch?v=atC1tc-79lI",episode:"24 nov. 2026",annonce:"https://www.erikolsson.se/homes/Villa-4rum-Hallingaliden-20A-and-20B-Orkelljunga-Orkelljunga-kommun-6017171"},
