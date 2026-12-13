@@ -2,6 +2,9 @@
 // Pour ajouter une maison : copier un bloc, changer les champs, puis lancer « node build.js ».
 // slug = l'adresse de la page (desmaisons.ca/<slug>)
 var MAISONS=[
+  {slug:"lucas-texas",accroche:"Plus de 10 M$ pour la bâtir. Affichée 1 995 000 $. Une seule chambre. Zéro couleur.",mois:"2026-12",sortie:"2026-12-13T13:30:00-05:00",nom:"Les maisons noir et blanc",photo:"/images/lucas-texas.jpg",credit:"Photo : annonce via Zillow",theme:"Plusieurs maisons",lieu:"Lucas (Texas), Chicago et une autre",prix:"1 995 000 $ US",annee:"2010",
+   texte:"Trois maisons à vendre en noir et blanc, sans une goutte de couleur. La vedette, au Texas : murs courbes, escalier en spirale flottant, ascenseur dans un tube de verre, 4 667 pieds carrés sur 2 acres. L’annonce dit qu’elle a coûté plus de 10 M$ et pris plus de cinq ans à bâtir. Elle a une chambre. Puis à Chicago, un ancien entrepôt industriel de 1922 converti en maison avec atelier d’artiste.",
+   statut:"En ligne",video:"https://www.youtube.com/watch?v=pBaCBG29gcc",episode:"13 déc. 2026",annonce:"https://www.zillow.com/homedetails/1650-Brockdale-Park-Allen-TX-75002/465428852_zpid/"},
   {slug:"piscine-sous-sol",accroche:"Une piscine creusée dans le sous-sol. Vide. Avec un tas de roches dans le coin. Pour 40 000 $.",mois:"2026-12",sortie:"2026-12-01T17:00:00-05:00",nom:"La piscine du sous-sol",photo:"/images/piscine-sous-sol.jpg",credit:"Photo : annonce",theme:"Plusieurs maisons",lieu:"Un épisode, plein d’annonces",prix:"40 000 $",annee:"",
    texte:"Un épisode avec plusieurs maisons, dont une à 40 000 $ avec une surprise en bas des marches : une piscine creusée en plein sous-sol, turquoise, vide, sous les solives à nu, avec un tas de roches dans le coin qui a déjà été une chute, peut-être. Pas d’eau, pas de plafond fini, mais une piscine quand même. Le reste, c’est dans la vidéo.",
    statut:"En ligne",video:"https://www.youtube.com/watch?v=tJYgpKZA6gk",episode:"1 déc. 2026"},

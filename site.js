@@ -4,7 +4,7 @@
   document.querySelectorAll(".video[data-yt]").forEach(v=>{
     const b=v.querySelector("button");if(!b)return;
     const sortie=v.dataset.sortie?Date.parse(v.dataset.sortie):0;
-    const heure=sortie?new Date(sortie).toLocaleTimeString("fr-CA",{timeZone:"America/Toronto",hour:"numeric"}):"";
+    const heure=sortie?(s=>{const t=new Date(s).toLocaleTimeString("fr-CA",{timeZone:"America/Toronto",hour:"numeric",minute:"2-digit"});return t.replace(/ 00$/,"")})(sortie):"";
     const attente=()=>sortie&&Date.now()<sortie;
     if(attente()){
       v.classList.add("bientot");

@@ -48,7 +48,7 @@
       l.forEach(m=>{
         const n=MAISONS.indexOf(m),pret=m.statut==="En ligne",el=document.createElement("article");el.className="billet episode"+(lim?" court":"");
         const attente=m.sortie&&Date.now()<Date.parse(m.sortie);
-        const tag=attente?"VIDÉO DISPONIBLE À "+new Date(m.sortie).toLocaleTimeString("fr-CA",{timeZone:"America/Toronto",hour:"numeric"}).replace(" h"," H").toUpperCase():(m.prix||"").toUpperCase();
+        const tag=attente?"VIDÉO DISPONIBLE À "+(s=>{const t=new Date(s).toLocaleTimeString("fr-CA",{timeZone:"America/Toronto",hour:"numeric",minute:"2-digit"});return t.replace(/ 00$/,"")})(m.sortie).replace(" h"," H").toUpperCase():(m.prix||"").toUpperCase();
         const accroche=m.accroche||((m.texte||"").match(/^.*?[.!?](\s|$)/)||[m.texte])[0].trim();
         const jours=m.enVente?`<span class="cv-mini">En vente depuis ${Math.max(0,Math.floor((Date.now()-new Date(m.enVente+"T00:00:00"))/864e5))} jours</span>`:"";
         el.innerHTML=`<div class="photo">${m.photo?`<img src="${m.photo}" alt="${m.nom}, ${m.lieu}" loading="lazy"><span class="credit">${m.credit||""}</span>`:"<canvas></canvas>"}${tag?`<span class="prix">${tag}</span>`:""}</div>
