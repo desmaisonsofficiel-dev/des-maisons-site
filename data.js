@@ -58,7 +58,10 @@ var MAISONS=[
    statut:"En ligne",video:"https://www.youtube.com/watch?v=wr7RJVyw8EE",annonce:"https://www.zillow.com/homedetails/80-W-Washington-Pl-New-York-NY-10011/2077185911_zpid/",episode:"20 oct. 2026"}
 ];
 
-var CARNET=[
+// LE CARNET a été retiré du site (déc. 2026). Les billets sont gardés ici en archive.
+// Pour le remettre : renommer CARNET_ARCHIVE en CARNET et enlever la ligne « var CARNET=[]; ».
+var CARNET=[];
+var CARNET_ARCHIVE=[
   {slug:"staunton",mois:"2026-11",nom:"La prison à l’encan",lieu:"Staunton, Virginie",annee:"Mise : 50 000 $",cat:"Historique",
    photo:"/images/staunton.jpg",credit:"Photo : Enlisted Auctions",
    lien:"https://bid.enlistedauctions.com/ui/auctions/172450/26788653",

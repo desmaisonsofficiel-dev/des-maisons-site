@@ -139,7 +139,7 @@ function listePage(type){
   </section>`;
   return `${tete({titre,desc,image:SITE+"/images/edd9d7ae11.jpg",url:SITE+"/"+type+"/"})}
 <body>
-<div class="wrap barre"><a href="/"><img src="/images/edd9d7ae11.jpg" alt="">Des Maisons.</a><a class="retour" href="/${ep?"carnet":"maisons"}/">${ep?"Le carnet →":"Les maisons →"}</a></div>
+<div class="wrap barre"><a href="/"><img src="/images/edd9d7ae11.jpg" alt="">Des Maisons.</a><a class="retour" href="/boutique/">La boutique →</a></div>
 <main class="wrap">
   ${section}
   <section style="padding-block:24px 48px;border-top:0">${infolettre()}</section>
@@ -155,7 +155,7 @@ function listePage(type){
 </html>
 `;
 }
-for(const t of ["maisons","carnet"]){fs.mkdirSync(path.join(__dirname,t),{recursive:true});fs.writeFileSync(path.join(__dirname,t,"index.html"),listePage(t))}
+for(const t of ["maisons"]){fs.mkdirSync(path.join(__dirname,t),{recursive:true});fs.writeFileSync(path.join(__dirname,t,"index.html"),listePage(t))}
 function boutiquePage(){
   return `${tete({titre:"La boutique | Des Maisons.",desc:"Le merch Des Maisons : tasses, tuques, casquettes, t-shirts, crewnecks, stickers et macarons « Je suis Wéreux. ».",image:SITE+"/images/edd9d7ae11.jpg",url:SITE+"/boutique/"})}
 <body>
@@ -184,7 +184,7 @@ function boutiquePage(){
 fs.mkdirSync(path.join(__dirname,"boutique"),{recursive:true});fs.writeFileSync(path.join(__dirname,"boutique","index.html"),boutiquePage());
 const parMois={};for(const m of tout){const k=m.mois||"2026-10";(parMois[k]=parMois[k]||[]).push(m.slug)}
 fs.writeFileSync(path.join(__dirname,"netlify/functions/slugs.mjs"),"export default "+JSON.stringify(parMois)+";\n");
-const urls=[SITE+"/",SITE+"/maisons/",SITE+"/carnet/",SITE+"/boutique/",...tout.map(m=>`${SITE}/${m.slug}/`)];
+const urls=[SITE+"/",SITE+"/maisons/",SITE+"/boutique/",...tout.map(m=>`${SITE}/${m.slug}/`)];
 fs.writeFileSync(path.join(__dirname,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(__dirname,"robots.txt"),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log("Pages générées :",tout.map(m=>"/"+m.slug).join(" "));
